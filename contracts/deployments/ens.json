@@ -1,0 +1,18 @@
+{
+  "agentName": "agent.capguard-agent.eth",
+  "delegate": "0xfFDd2f83555c64d1CaA17f5646C08b80013ED38b",
+  "mandateJson": {
+    "agent": "0x1752b8CAF266510565D469e5760Fa9087206f9F8",
+    "vault": "0x3A020D77078B623ddB22360AD3B77A504aAdfD21",
+    "hook": "0x6F987E3A0F18888b1568b1B552B71Ecd1D79C0C0",
+    "registry": "0xD6d43C6723Ac17249FFDa20df634cEbb1B829A02",
+    "poolId": "0x7ca83ec94d522402ed49c4135324a3e415556e348eedf73c8fc9c87c561d8df5",
+    "perTradeCapMUSDC": 100,
+    "dailyCapMUSDC": 250,
+    "mandateHash": "0x27199438ad26b3f834ffa0f95fa4df691607bb4e7b8e90b65279394c739f1528",
+    "chain": "ethereum:sepolia"
+  },
+  "name": "capguard-agent.eth",
+  "resolver": "0xF11608Aa523D360A38e55a01f963EA5a7B192D52",
+  "subregistry": "0x10356e1238c6CC5E79134D362538Ad6d247700f6"
+}

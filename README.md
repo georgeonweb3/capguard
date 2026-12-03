@@ -9,15 +9,15 @@ CapGuard is a spend mandate for trading agents, enforced where the money moves. 
 | Live demo | *(Dec 5)* |
 | Sepolia hook | [`0x6F987E3A0F18888b1568b1B552B71Ecd1D79C0C0`](https://sepolia.etherscan.io/address/0x6F987E3A0F18888b1568b1B552B71Ecd1D79C0C0) (deployed Dec 3; registry `0xD6d43C6723Ac17249FFDa20df634cEbb1B829A02`, vault `0x3A020D77078B623ddB22360AD3B77A504aAdfD21`) |
 | Hedera audit topic | *(Dec 4)* |
-| ENS name | *(Dec 4)* |
+| ENS name | `agent.capguard-agent.eth` (Sepolia ENSv2, resolves to vault; mandate in text records) |
 | Video | *(Dec 6)* |
 
 ## The worked example
 
 The agent's mandate: **100 mUSDC per trade, 250 mUSDC per day**, one allowlisted pool, 5% slippage bound, Mandate Owner (George) sets caps, the agent key can only tighten.
 
-1. Agent proposes a 50 mUSDC swap → hook checks caps on the realized amount in `afterSwap` → allowed, spend recorded, `SwapAllowed` emitted. [tx]
-2. Attacker with the agent's key proposes a 500 mUSDC swap → `PerTradeCapExceeded` inside the pool → the vault catches the revert and writes a persistent `SwapRefused` receipt with the mandate hash. [tx]
+1. Agent proposes a 50 mUSDC swap → hook checks caps on the realized amount in `afterSwap` → allowed, spend recorded, `SwapAllowed` emitted. [0x1b78c8fb…](https://sepolia.etherscan.io/tx/0x1b78c8fba782f5f4cd50c6a49c405aed2f7e626f4004011bfe9249ae2f86bea9)
+2. Attacker with the agent's key proposes a 500 mUSDC swap → `PerTradeCapExceeded` inside the pool → the vault catches the revert and writes a persistent `SwapRefused` receipt with the mandate hash. [0x1d5e4b80…](https://sepolia.etherscan.io/tx/0x1d5e4b805493029fb969e00c50a57d4b27e14ce596d5f37921451a85237bbf8e)
 3. Attacker splits into 100 mUSDC chunks → two land, the third hits `DailyCapExceeded`. Total extracted: 250 mUSDC, all of it swaps the mandate would have allowed anyway, proceeds sitting in the vault where only the Mandate Owner can withdraw.
 4. Same mandate on Hedera: the agent trades HBAR under identical caps, refuses its own over-cap impulse, and anchors both decisions to HCS. [HashScan]
 5. A counterparty agent resolves the CapGuard ENS name, reads the mandate from text records, and pays 0.5 HBAR over x402 for a risk check. The payment lands in the HCS ledger next to the agent's data costs.

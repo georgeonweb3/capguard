@@ -1,0 +1,9 @@
+{
+  "commitTimestamp": 1796292024,
+  "duration": 31536000,
+  "label": "capguard-agent",
+  "minCommitmentAge": 60,
+  "resolver": "0xF11608Aa523D360A38e55a01f963EA5a7B192D52",
+  "secret": "0x0b90109300b51dec3e4acbf0a310e179879bb19c647832445d4ae19adc6288ea",
+  "subregistry": "0x10356e1238c6CC5E79134D362538Ad6d247700f6"
+}
