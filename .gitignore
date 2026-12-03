@@ -1,6 +1,5 @@
-.env
+node_modules/
 out/
 cache/
-broadcast/
 lib/
-node_modules/
+.env
