@@ -7,7 +7,7 @@ CapGuard is a spend mandate for trading agents, enforced where the money moves. 
 | | |
 |---|---|
 | Live demo | *(Dec 5)* |
-| Sepolia hook | *(deploying Dec 3)* |
+| Sepolia hook | [`0x6F987E3A0F18888b1568b1B552B71Ecd1D79C0C0`](https://sepolia.etherscan.io/address/0x6F987E3A0F18888b1568b1B552B71Ecd1D79C0C0) (deployed Dec 3; registry `0xD6d43C6723Ac17249FFDa20df634cEbb1B829A02`, vault `0x3A020D77078B623ddB22360AD3B77A504aAdfD21`) |
 | Hedera audit topic | *(Dec 4)* |
 | ENS name | *(Dec 4)* |
 | Video | *(Dec 6)* |

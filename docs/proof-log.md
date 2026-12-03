@@ -9,10 +9,10 @@ sequence, a test run, or a dated observation. Updated as proof lands.
 |---|---|
 | Hook test suite | `forge test` — 25/25 pass (2026-12-03): caps on realized spend incl. exact-output + partial fill, split-drain daily stop, quoter quota safety, router trust, stolen-key withdrawal refusal, slippage bound, gas overhead |
 | TS↔Solidity parity | 40 vectors / ~280 steps replay identically in `agent/src/mandate.ts` and `contracts/test/Parity.t.sol` (2026-12-03) |
-| Hook address | pending deploy |
-| Allow tx (50 mUSDC) | pending deploy |
-| Refuse tx (500 mUSDC, SwapRefused receipt) | pending deploy |
-| Split-drain txs | pending deploy |
+| Deployment | 2026-12-03: 28 txs, all status 0x1; total gas 39,414,427; total cost 0.000118 ETH. Hook `0x6F987E3A0F18888b1568b1B552B71Ecd1D79C0C0` ([Etherscan](https://sepolia.etherscan.io/address/0x6F987E3A0F18888b1568b1B552B71Ecd1D79C0C0)) — low 14 bits `0xC0` = beforeSwap+afterSwap only. Registry `0xD6d43C6723Ac17249FFDa20df634cEbb1B829A02`, vault `0x3A020D77078B623ddB22360AD3B77A504aAdfD21`, mUSDC `0x8D1C97cCe8Cb89Ce86a2d8A8f878Fdf0b0d12a72`, mTOK `0xfc44a80E86D9eb560a98A649a79ef989Fa5fCf31`, pool `0x7ca83ec94d522402ed49c4135324a3e415556e348eedf73c8fc9c87c561d8df5` (fee 3000, tickSpacing 60, seeded). Hook CREATE2 deploy tx [`0x49695dcd…`](https://sepolia.etherscan.io/tx/0x49695dcd101e5813e6a4b11f2037e339927cb4a1898aa6791459e3892269da9f). Full record: `contracts/deployments/sepolia.json`, `contracts/broadcast/Deploy.s.sol/11155111/run-latest.json` |
+| Allow tx (50 mUSDC) | pending broadcast (simulation 2026-12-03: allow=true, refuse=false; broadcast retry in progress) |
+| Refuse tx (500 mUSDC, SwapRefused receipt) | pending broadcast (same run) |
+| Split-drain txs | pending (Dec 5 eval) |
 
 ## Hedera leg (testnet)
 
