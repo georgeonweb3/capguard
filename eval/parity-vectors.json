@@ -1,0 +1,2702 @@
+{
+  "generated": "2026-12-03",
+  "seed": 20261203,
+  "vectors": [
+    {
+      "id": 0,
+      "perTradeCap": "49",
+      "dailyCap": "329",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 0,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "41",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "100",
+          "tickMove": 303,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "75",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "38",
+          "tickMove": 171,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "42",
+          "tickMove": 528,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "perTradeCap": "91",
+      "dailyCap": "334",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 0,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "191",
+          "tickMove": 615,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "62",
+          "tickMove": 628,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "124",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "90",
+          "tickMove": -99,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "11",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "46",
+          "tickMove": 259,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "0",
+          "tickMove": 47,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "22",
+          "tickMove": 183,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "perTradeCap": "177",
+      "dailyCap": "410",
+      "cooldownSeconds": 60,
+      "maxSlippageBps": 50,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "92",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "138",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "118",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "24",
+          "tickMove": 1,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "191",
+          "tickMove": 75,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "20",
+          "tickMove": 161,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "3",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "19",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "perTradeCap": "103",
+      "dailyCap": "370",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 0,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "10",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "70",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "7",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "48",
+          "tickMove": 2,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "66",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "perTradeCap": "181",
+      "dailyCap": "360",
+      "cooldownSeconds": 3600,
+      "maxSlippageBps": 0,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "225",
+          "tickMove": 601,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "6",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "207",
+          "tickMove": 392,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "39",
+          "tickMove": 148,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "117",
+          "tickMove": 694,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "6",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "23",
+          "tickMove": 369,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "5",
+          "tickMove": 219,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "134",
+          "tickMove": 81,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "perTradeCap": "153",
+      "dailyCap": "238",
+      "cooldownSeconds": 3600,
+      "maxSlippageBps": 500,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "4",
+          "tickMove": -45,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "123",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "26",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "19",
+          "tickMove": 443,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "13",
+          "tickMove": 475,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "146",
+          "tickMove": 210,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "13",
+          "tickMove": 677,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "35",
+          "tickMove": 16,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "67",
+          "tickMove": 316,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "perTradeCap": "135",
+      "dailyCap": "184",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 50,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "81",
+          "tickMove": 200,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "41",
+          "tickMove": 401,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "3",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "70",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "10",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "107",
+          "tickMove": 213,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "DailyCapExceeded"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "perTradeCap": "27",
+      "dailyCap": "304",
+      "cooldownSeconds": 3600,
+      "maxSlippageBps": 0,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "20",
+          "tickMove": -69,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "6",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "31",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "135",
+          "tickMove": 442,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "2",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "14",
+          "tickMove": 164,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "perTradeCap": "79",
+      "dailyCap": "243",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 500,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "10",
+          "tickMove": 211,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "15",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "188",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "27",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "26",
+          "tickMove": 218,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "9",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "58",
+          "tickMove": 116,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "perTradeCap": "27",
+      "dailyCap": "268",
+      "cooldownSeconds": 3600,
+      "maxSlippageBps": 500,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "48",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "0",
+          "tickMove": 465,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "133",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "13",
+          "tickMove": 574,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "105",
+          "tickMove": 91,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "4",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "5",
+          "tickMove": 282,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "184",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "perTradeCap": "18",
+      "dailyCap": "49",
+      "cooldownSeconds": 60,
+      "maxSlippageBps": 50,
+      "paused": true,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "224",
+          "tickMove": 505,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "190",
+          "tickMove": 525,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "123",
+          "tickMove": -36,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "15",
+          "tickMove": 290,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "66",
+          "tickMove": 190,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "27",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "127",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "78",
+          "tickMove": 606,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "152",
+          "tickMove": 564,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandatePaused"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "perTradeCap": "99",
+      "dailyCap": "290",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 50,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "110",
+          "tickMove": 561,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "11",
+          "tickMove": 236,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "143",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "64",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "138",
+          "tickMove": 273,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "26",
+          "tickMove": -70,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "perTradeCap": "149",
+      "dailyCap": "399",
+      "cooldownSeconds": 3600,
+      "maxSlippageBps": 500,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "33",
+          "tickMove": 109,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "69",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "52",
+          "tickMove": 213,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "4",
+          "tickMove": 485,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "114",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "perTradeCap": "144",
+      "dailyCap": "365",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 0,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "9",
+          "tickMove": -52,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "207",
+          "tickMove": 465,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "75",
+          "tickMove": 525,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "19",
+          "tickMove": 461,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "45",
+          "tickMove": -45,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "65",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "perTradeCap": "159",
+      "dailyCap": "303",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 500,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "0",
+          "tickMove": 612,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "186",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "76",
+          "tickMove": 80,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "61",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "37",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "42",
+          "tickMove": 133,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "perTradeCap": "87",
+      "dailyCap": "209",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 0,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "28",
+          "tickMove": 82,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "123",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "48",
+          "tickMove": 119,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "16",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "29",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "32",
+          "tickMove": 227,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "10",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "perTradeCap": "89",
+      "dailyCap": "319",
+      "cooldownSeconds": 60,
+      "maxSlippageBps": 500,
+      "paused": true,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "157",
+          "tickMove": 230,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "18",
+          "tickMove": 570,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "48",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "188",
+          "tickMove": 653,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "3",
+          "tickMove": 172,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "14",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "perTradeCap": "62",
+      "dailyCap": "270",
+      "cooldownSeconds": 3600,
+      "maxSlippageBps": 50,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "98",
+          "tickMove": 516,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "103",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "37",
+          "tickMove": 48,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "59",
+          "tickMove": 193,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "189",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "98",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "perTradeCap": "138",
+      "dailyCap": "186",
+      "cooldownSeconds": 3600,
+      "maxSlippageBps": 50,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "97",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "61",
+          "tickMove": 294,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "41",
+          "tickMove": -42,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "64",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "147",
+          "tickMove": 545,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "0",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "33",
+          "tickMove": 287,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "perTradeCap": "170",
+      "dailyCap": "455",
+      "cooldownSeconds": 60,
+      "maxSlippageBps": 500,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "132",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "15",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "102",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "168",
+          "tickMove": 152,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "163",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "DailyCapExceeded"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "perTradeCap": "27",
+      "dailyCap": "251",
+      "cooldownSeconds": 60,
+      "maxSlippageBps": 500,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "21",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "22",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "63",
+          "tickMove": 403,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "1",
+          "tickMove": 198,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "50",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "215",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "99",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "73",
+          "tickMove": 207,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "21",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "perTradeCap": "142",
+      "dailyCap": "143",
+      "cooldownSeconds": 3600,
+      "maxSlippageBps": 500,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "4",
+          "tickMove": 630,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "149",
+          "tickMove": 567,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "55",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "62",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "119",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "DailyCapExceeded"
+        },
+        {
+          "spend": "3",
+          "tickMove": 200,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "4",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "perTradeCap": "90",
+      "dailyCap": "284",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 50,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "143",
+          "tickMove": 160,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "141",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "32",
+          "tickMove": 661,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "80",
+          "tickMove": 491,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "98",
+          "tickMove": 461,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "6",
+          "tickMove": 21,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "28",
+          "tickMove": 650,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "perTradeCap": "180",
+      "dailyCap": "425",
+      "cooldownSeconds": 60,
+      "maxSlippageBps": 0,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "2",
+          "tickMove": 325,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "18",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "11",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "10",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "36",
+          "tickMove": -51,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "97",
+          "tickMove": 119,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "29",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "perTradeCap": "168",
+      "dailyCap": "386",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 500,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "86",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "31",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "140",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "203",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "81",
+          "tickMove": 220,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "106",
+          "tickMove": 223,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "DailyCapExceeded"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "perTradeCap": "151",
+      "dailyCap": "240",
+      "cooldownSeconds": 60,
+      "maxSlippageBps": 50,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "77",
+          "tickMove": 6,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "25",
+          "tickMove": 647,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "9",
+          "tickMove": 243,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "197",
+          "tickMove": 394,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "84",
+          "tickMove": 680,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "31",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "127",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "61",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "142",
+          "tickMove": 117,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "DailyCapExceeded"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "perTradeCap": "61",
+      "dailyCap": "324",
+      "cooldownSeconds": 3600,
+      "maxSlippageBps": 50,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "39",
+          "tickMove": -71,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "100",
+          "tickMove": 149,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "118",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "3",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "57",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "76",
+          "tickMove": 203,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "121",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "55",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "45",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "perTradeCap": "103",
+      "dailyCap": "150",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 500,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "145",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "17",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "29",
+          "tickMove": -69,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "71",
+          "tickMove": 188,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "176",
+          "tickMove": -65,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "perTradeCap": "38",
+      "dailyCap": "291",
+      "cooldownSeconds": 60,
+      "maxSlippageBps": 500,
+      "paused": false,
+      "expiresAt": 1699999990,
+      "sequence": [
+        {
+          "spend": "4",
+          "tickMove": 426,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "41",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "42",
+          "tickMove": 690,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "75",
+          "tickMove": 72,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "104",
+          "tickMove": 647,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "130",
+          "tickMove": 299,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "100",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "2",
+          "tickMove": 544,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandateExpired"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "perTradeCap": "116",
+      "dailyCap": "180",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 0,
+      "paused": true,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "11",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "5",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "21",
+          "tickMove": 311,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "51",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "24",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "100",
+          "tickMove": 568,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "57",
+          "tickMove": 175,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "37",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "81",
+          "tickMove": -3,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandatePaused"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "perTradeCap": "51",
+      "dailyCap": "92",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 0,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "73",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "41",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "5",
+          "tickMove": 174,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "79",
+          "tickMove": 608,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "72",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "perTradeCap": "15",
+      "dailyCap": "124",
+      "cooldownSeconds": 60,
+      "maxSlippageBps": 0,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "14",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "16",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "126",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "175",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "70",
+          "tickMove": 637,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "9",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "4",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "perTradeCap": "105",
+      "dailyCap": "305",
+      "cooldownSeconds": 60,
+      "maxSlippageBps": 50,
+      "paused": false,
+      "expiresAt": 1699999990,
+      "sequence": [
+        {
+          "spend": "33",
+          "tickMove": 432,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "31",
+          "tickMove": 276,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "162",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "23",
+          "tickMove": 583,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "18",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "128",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandateExpired"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "perTradeCap": "12",
+      "dailyCap": "216",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 0,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "42",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "18",
+          "tickMove": 171,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "163",
+          "tickMove": 597,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "2",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "4",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "60",
+          "tickMove": 686,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "111",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "80",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "perTradeCap": "159",
+      "dailyCap": "301",
+      "cooldownSeconds": 3600,
+      "maxSlippageBps": 50,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "109",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "96",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "3",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "65",
+          "tickMove": 568,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "8",
+          "tickMove": 159,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "SlippageExceeded"
+        },
+        {
+          "spend": "71",
+          "tickMove": -7,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "66",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "27",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "perTradeCap": "48",
+      "dailyCap": "280",
+      "cooldownSeconds": 3600,
+      "maxSlippageBps": 0,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "58",
+          "tickMove": 155,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "4",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "154",
+          "tickMove": 349,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "PerTradeCapExceeded"
+        },
+        {
+          "spend": "12",
+          "tickMove": -16,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "1",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "201",
+          "tickMove": 605,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "96",
+          "tickMove": 61,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "106",
+          "tickMove": 680,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "199",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "perTradeCap": "35",
+      "dailyCap": "178",
+      "cooldownSeconds": 3600,
+      "maxSlippageBps": 500,
+      "paused": false,
+      "expiresAt": 1699999990,
+      "sequence": [
+        {
+          "spend": "125",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "17",
+          "tickMove": 111,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "53",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "12",
+          "tickMove": 331,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "81",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "144",
+          "tickMove": 153,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "1",
+          "tickMove": -46,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "36",
+          "tickMove": -83,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "MandateExpired"
+        },
+        {
+          "spend": "73",
+          "tickMove": 198,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandateExpired"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "perTradeCap": "143",
+      "dailyCap": "283",
+      "cooldownSeconds": 0,
+      "maxSlippageBps": 500,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "108",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "34",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "63",
+          "tickMove": 361,
+          "hasTickMove": true,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "14",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "31",
+          "tickMove": 226,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "perTradeCap": "137",
+      "dailyCap": "342",
+      "cooldownSeconds": 3600,
+      "maxSlippageBps": 500,
+      "paused": true,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "13",
+          "tickMove": 171,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "7",
+          "tickMove": 568,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "40",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "117",
+          "tickMove": 328,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "96",
+          "tickMove": 666,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "32",
+          "tickMove": 516,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "19",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "MandatePaused"
+        },
+        {
+          "spend": "24",
+          "tickMove": -14,
+          "hasTickMove": true,
+          "dtSeconds": 4000,
+          "allowed": false,
+          "reason": "MandatePaused"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "perTradeCap": "164",
+      "dailyCap": "207",
+      "cooldownSeconds": 60,
+      "maxSlippageBps": 50,
+      "paused": false,
+      "expiresAt": 0,
+      "sequence": [
+        {
+          "spend": "129",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": true,
+          "reason": ""
+        },
+        {
+          "spend": "65",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "23",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "36",
+          "tickMove": -83,
+          "hasTickMove": true,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "50",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "35",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 0,
+          "allowed": false,
+          "reason": "CooldownActive"
+        },
+        {
+          "spend": "66",
+          "tickMove": 0,
+          "hasTickMove": false,
+          "dtSeconds": 30,
+          "allowed": false,
+          "reason": "CooldownActive"
+        }
+      ]
+    }
+  ]
+}
