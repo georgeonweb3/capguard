@@ -1,0 +1,87 @@
+name: Finish Sepolia deploy (demo gate + ENS)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Fetch pinned contract deps
+        working-directory: contracts
+        run: |
+          forge install Uniswap/v4-core@bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6 --no-git
+          forge install Uniswap/v4-periphery@c6e4754dab11bd38c6f08ac51c3c868569e93d64 --no-git
+          forge install foundry-rs/forge-std@15b2df92a05d4d2f76a06653872fefb287e0e01 --no-git
+          forge build
+
+      - name: Demo gate + ENS registration
+        working-directory: contracts
+        env:
+          PRIVATE_KEY: ${{ secrets.BURNER_PRIVATE_KEY }}
+          SEPOLIA_RPC_URL: https://ethereum-sepolia-rpc.publicnode.com
+        run: |
+          set -e
+          RPC=$SEPOLIA_RPC_URL
+          ADDR=0x1752b8CAF266510565D469e5760Fa9087206f9F8
+          GAS="--with-gas-price 2000000000 --priority-gas-price 1000000"
+
+          demo_ok() {
+            python3 -c "
+          import json,sys
+          try:
+              d=json.load(open('broadcast/DemoSwaps.s.sol/11155111/run-latest.json'))
+              r=d.get('receipts',[])
+              sys.exit(0 if len(r)==2 and all(x['status']=='0x1' for x in r) else 1)
+          except Exception: sys.exit(1)
+          "
+          }
+
+          if demo_ok; then
+            echo "DemoSwaps already recorded"
+          else
+            NONCE=$(cast nonce $ADDR --rpc-url $RPC)
+            echo "nonce=$NONCE"
+            if [ "$NONCE" = "28" ]; then
+              forge script script/DemoSwaps.s.sol --rpc-url sepolia --broadcast --slow $GAS -vvv
+              demo_ok && echo "DEMO OK"
+            else
+              echo "nonce is $NONCE, expected 28; demo state needs manual review"
+              exit 3
+            fi
+          fi
+
+          if [ -f deployments/ens.json ]; then
+            echo "ENS already registered"
+          else
+            if [ ! -f deployments/ens-pending.json ]; then
+              forge script script/ENSSetup.s.sol --rpc-url sepolia --broadcast --slow $GAS -vvv
+            fi
+            WAIT=$(python3 -c "
+          import json,time
+          d=json.load(open('deployments/ens-pending.json'))
+          ready=d['commitTimestamp']+d['minCommitmentAge']+90
+          print(max(0,int(ready-time.time())))
+          ")
+            echo "waiting ${WAIT}s for commitment age"
+            [ "$WAIT" -gt 0 ] && sleep $WAIT
+            forge script script/ENSRegister.s.sol --rpc-url sepolia --broadcast --slow $GAS -vvv
+          fi
+
+          echo "=== deployments/ens.json ==="
+          cat deployments/ens.json
+
+      - name: Commit results back
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contracts/deployments contracts/broadcast
+          git commit -m "Sepolia finish: demo gate allow/refuse + ENSv2 registration (Actions run ${{ github.run_id }})" || echo "nothing to commit"
+          git push
