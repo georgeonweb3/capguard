@@ -15,6 +15,7 @@ import {IHooks} from "v4-core/src/interfaces/IHooks.sol";
 import {TickMath} from "v4-core/src/libraries/TickMath.sol";
 import {StateLibrary} from "v4-core/src/libraries/StateLibrary.sol";
 import {V4Quoter} from "v4-periphery/src/lens/V4Quoter.sol";
+import {IV4Quoter} from "v4-periphery/src/interfaces/IV4Quoter.sol";
 
 import {CapGuardHook} from "../src/CapGuardHook.sol";
 import {MandateRegistry} from "../src/MandateRegistry.sol";
@@ -242,7 +243,7 @@ contract CapGuardHookTest is Test {
         // Per-trade cap 50 USDC; asking for 100 TOK out costs ~100 USDC.
         // beforeSwap cannot know the spend; afterSwap must refuse on the
         // realized amount and unwind.
-        _configureMandate(agent, 50 * USDC, 1_000 * USDC, 0, 500);
+        _configureMandate(agent, 50 * USDC, 250 * USDC, 0, 500);
         vm.expectEmit(true, true, false, true, address(vault));
         emit AgentVault.SwapRefused(
             agent,
@@ -264,8 +265,11 @@ contract CapGuardHookTest is Test {
 
     function test_partialFill_accountsRealizedOnly() public {
         (uint160 sqrtPrice,,,) = IPoolManager(address(manager)).getSlot0(poolId);
-        // Price limit a hair past spot: the swap partially fills.
-        uint160 limit = usdcIs0 ? uint160(uint256(sqrtPrice) * 999 / 1000) : uint160(uint256(sqrtPrice) * 1001 / 1000);
+        // Price limit ~1e-8 relative past spot: at this pool's depth a full
+        // 100 USDC fill moves price ~1e-7 relative, so the limit binds and
+        // only part of the input is consumed.
+        uint256 delta = uint256(sqrtPrice) / 100_000_000;
+        uint160 limit = usdcIs0 ? uint160(uint256(sqrtPrice) - delta) : uint160(uint256(sqrtPrice) + delta);
         SwapParams memory params = _exactInUsdc(100 * USDC);
         params.sqrtPriceLimitX96 = limit;
         assertTrue(_swapAs(agent, params));
@@ -359,8 +363,8 @@ contract CapGuardHookTest is Test {
     }
 
     function test_quoterDoesNotConsumeQuota() public {
-        uint256 amountOut = quoter.quoteExactInputSingle(
-            V4Quoter.QuoteExactSingleParams({poolKey: key, zeroForOne: usdcIs0, exactAmount: 10 * USDC, hookData: ""})
+        (uint256 amountOut,) = quoter.quoteExactInputSingle(
+            IV4Quoter.QuoteExactSingleParams({poolKey: key, zeroForOne: usdcIs0, exactAmount: uint128(10 * USDC), hookData: ""})
         );
         assertGt(amountOut, 0);
         assertEq(_spentUsdc(agent), 0);
@@ -371,7 +375,7 @@ contract CapGuardHookTest is Test {
         hook.setQuoterTrust(address(quoter), false);
         vm.expectRevert();
         quoter.quoteExactInputSingle(
-            V4Quoter.QuoteExactSingleParams({poolKey: key, zeroForOne: usdcIs0, exactAmount: 10 * USDC, hookData: ""})
+            IV4Quoter.QuoteExactSingleParams({poolKey: key, zeroForOne: usdcIs0, exactAmount: uint128(10 * USDC), hookData: ""})
         );
     }
 
@@ -479,17 +483,33 @@ contract CapGuardHookTest is Test {
     }
 
     function test_slippageBound_refuses() public {
-        // Tight bound: 1 tick. A 100 USDC swap moves the tick further.
-        _configureMandate(agent, 100 * USDC, 250 * USDC, 0, 1);
+        // Thin guarded pool: at L=1e15 a 100 USDC swap moves price ~2000
+        // ticks, far past the mandate's 500-tick bound.
+        PoolKey memory thinKey = PoolKey({
+            currency0: key.currency0,
+            currency1: key.currency1,
+            fee: 10000,
+            tickSpacing: 200,
+            hooks: hook
+        });
+        manager.initialize(thinKey, _sqrtPrice1to1());
+        seeder.addLiquidity(thinKey, -887200, 887200, 1e15);
+        vm.prank(owner);
+        registry.setPoolAllowed(agent, thinKey.toId(), true);
+
+        AgentVault.SwapRequest[] memory reqs = new AgentVault.SwapRequest[](1);
+        reqs[0] = AgentVault.SwapRequest({key: thinKey, params: _exactInUsdc(100 * USDC)});
         vm.expectEmit(true, true, false, true, address(vault));
         emit AgentVault.SwapRefused(
             agent,
-            poolId,
+            thinKey.toId(),
             CapGuardHook.SlippageExceeded.selector,
             -int256(100 * USDC),
             registry.mandateHash(agent, Currency.wrap(address(usdc)))
         );
-        assertFalse(_swapAs(agent, _exactInUsdc(100 * USDC)));
+        vm.prank(agent);
+        bool[] memory ok = vault.executeSwaps(reqs);
+        assertFalse(ok[0]);
         assertEq(_spentUsdc(agent), 0);
     }
 

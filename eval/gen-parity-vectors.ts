@@ -42,7 +42,11 @@ for (let v = 0; v < 40; v++) {
   const perTradeCap = BigInt(10 + Math.floor(rand() * 190)); // 10..199
   const dailyCap = perTradeCap + BigInt(Math.floor(rand() * 300));
   const cooldownSeconds = [0, 0, 60, 3600][Math.floor(rand() * 4)];
-  const maxSlippageBps = [0, 50, 500][Math.floor(rand() * 3)];
+  // Slippage is excluded from parity vectors: on-chain tick move is
+  // path-dependent, so a TS slippage refusal cannot be replayed exactly,
+  // and the divergence cascades into cooldown/daily state. Slippage parity
+  // is covered by unit tests on both sides instead.
+  const maxSlippageBps = 0;
   const paused = rand() < 0.1;
   const expiresAt = rand() < 0.1 ? NOW - 10 : 0;
 
@@ -61,14 +65,22 @@ for (let v = 0; v < 40; v++) {
 
   const sequence: Vector["sequence"] = [];
   let now = NOW;
+  let epoch = Math.floor(now / 86400);
   const steps = 5 + Math.floor(rand() * 5);
   for (let s = 0; s < steps; s++) {
     const dt = [0, 30, 4000][Math.floor(rand() * 3)];
     now += dt;
+    // Mirror the registry's lazy-epoch daily reset.
+    const nowEpoch = Math.floor(now / 86400);
+    if (nowEpoch !== epoch) {
+      epoch = nowEpoch;
+      state = { ...state, spentToday: new Map() };
+    }
     // Skew small so sequences accumulate into the daily cap instead of
-    // dying on the per-trade cap every step.
-    const spend = BigInt(Math.floor(rand() * rand() * 250));
-    const tickMove = rand() < 0.5 ? null : Math.floor(rand() * 800) - 100;
+    // dying on the per-trade cap every step. Minimum 1: PoolManager itself
+    // rejects zero-amount swaps, which is outside CapGuard's parity scope.
+    const spend = BigInt(1 + Math.floor(rand() * rand() * 250));
+    const tickMove = null;
     const verdict = checkSwap(state, {
       poolId: POOL,
       currencyIn: USDC,

@@ -1,22 +1,19 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {BaseHook} from "v4-periphery/src/utils/BaseHook.sol";
+import {IHooks} from "v4-core/src/interfaces/IHooks.sol";
 import {Hooks} from "v4-core/src/libraries/Hooks.sol";
 import {IPoolManager} from "v4-core/src/interfaces/IPoolManager.sol";
 import {PoolKey} from "v4-core/src/types/PoolKey.sol";
 import {PoolId, PoolIdLibrary} from "v4-core/src/types/PoolId.sol";
 import {Currency} from "v4-core/src/types/Currency.sol";
 import {BalanceDelta, BalanceDeltaLibrary} from "v4-core/src/types/BalanceDelta.sol";
-import {SwapParams} from "v4-core/src/types/PoolOperation.sol";
+import {SwapParams, ModifyLiquidityParams} from "v4-core/src/types/PoolOperation.sol";
 import {BeforeSwapDelta, BeforeSwapDeltaLibrary} from "v4-core/src/types/BeforeSwapDelta.sol";
 import {StateLibrary} from "v4-core/src/libraries/StateLibrary.sol";
+import {IMsgSender} from "v4-periphery/src/interfaces/IMsgSender.sol";
 
 import {MandateRegistry} from "./MandateRegistry.sol";
-
-interface IMsgSender {
-    function msgSender() external view returns (address);
-}
 
 /// @title CapGuardHook
 /// @notice A Uniswap v4 hook that enforces an agent's spend mandate inside
@@ -41,11 +38,12 @@ interface IMsgSender {
 ///
 /// Permissions: beforeSwap + afterSwap only, no return-delta. CapGuard
 /// blocks or allows; it never takes a cut of the swap.
-contract CapGuardHook is BaseHook {
+contract CapGuardHook is IHooks {
     using PoolIdLibrary for PoolKey;
     using BalanceDeltaLibrary for BalanceDelta;
     using StateLibrary for IPoolManager;
 
+    IPoolManager public immutable poolManager;
     MandateRegistry public immutable registry;
     address public owner;
 
@@ -65,6 +63,8 @@ contract CapGuardHook is BaseHook {
     event QuoterTrustSet(address indexed quoter, bool trusted);
 
     error NotOwner();
+    error OnlyPoolManager();
+    error HookNotImplemented();
     error UntrustedRouter(address sender);
     error MandateNotConfigured(address agent);
     error MandatePaused(address agent);
@@ -81,12 +81,19 @@ contract CapGuardHook is BaseHook {
         _;
     }
 
-    constructor(IPoolManager _poolManager, MandateRegistry _registry, address _owner) BaseHook(_poolManager) {
-        registry = _registry;
-        owner = _owner;
+    modifier onlyPoolManager() {
+        if (msg.sender != address(poolManager)) revert OnlyPoolManager();
+        _;
     }
 
-    function getHookPermissions() public pure override returns (Hooks.Permissions memory) {
+    constructor(IPoolManager _poolManager, MandateRegistry _registry, address _owner) {
+        poolManager = _poolManager;
+        registry = _registry;
+        owner = _owner;
+        Hooks.validateHookPermissions(IHooks(address(this)), getHookPermissions());
+    }
+
+    function getHookPermissions() public pure returns (Hooks.Permissions memory) {
         return Hooks.Permissions({
             beforeInitialize: false,
             afterInitialize: false,
@@ -119,13 +126,13 @@ contract CapGuardHook is BaseHook {
 
     // ------------------------------------------------------------------ hooks
 
-    function _beforeSwap(address sender, PoolKey calldata key, SwapParams calldata params, bytes calldata)
-        internal
-        override
+    function beforeSwap(address sender, PoolKey calldata key, SwapParams calldata params, bytes calldata)
+        external
+        onlyPoolManager
         returns (bytes4, BeforeSwapDelta, uint24)
     {
         if (trustedQuoters[sender]) {
-            return (BaseHook.beforeSwap.selector, BeforeSwapDeltaLibrary.ZERO_DELTA, 0);
+            return (IHooks.beforeSwap.selector, BeforeSwapDeltaLibrary.ZERO_DELTA, 0);
         }
 
         address agent = _resolveAgent(sender);
@@ -153,22 +160,22 @@ contract CapGuardHook is BaseHook {
             _checkCaps(agent, currencyIn, spend);
         }
 
-        // Remember the pre-swap tick for the slippage bound in _afterSwap.
+        // Remember the pre-swap tick for the slippage bound in afterSwap.
         (, int24 tickBefore,,) = poolManager.getSlot0(poolId);
         _tstoreTick(poolId, tickBefore);
 
-        return (BaseHook.beforeSwap.selector, BeforeSwapDeltaLibrary.ZERO_DELTA, 0);
+        return (IHooks.beforeSwap.selector, BeforeSwapDeltaLibrary.ZERO_DELTA, 0);
     }
 
-    function _afterSwap(
+    function afterSwap(
         address sender,
         PoolKey calldata key,
         SwapParams calldata params,
         BalanceDelta delta,
         bytes calldata
-    ) internal override returns (bytes4, int128) {
+    ) external onlyPoolManager returns (bytes4, int128) {
         if (trustedQuoters[sender]) {
-            return (BaseHook.afterSwap.selector, 0);
+            return (IHooks.afterSwap.selector, 0);
         }
 
         address agent = _resolveAgent(sender);
@@ -201,14 +208,72 @@ contract CapGuardHook is BaseHook {
         }
 
         emit SwapAllowed(agent, poolId, currencyIn, spent, currencyOut, received, registry.spentToday(agent, currencyIn));
-        return (BaseHook.afterSwap.selector, 0);
+        return (IHooks.afterSwap.selector, 0);
+    }
+
+    // ---------------------------------------------------------- unused hooks
+    // Flags for these are off, so PoolManager never calls them.
+
+    function beforeInitialize(address, PoolKey calldata, uint160) external pure returns (bytes4) {
+        revert HookNotImplemented();
+    }
+
+    function afterInitialize(address, PoolKey calldata, uint160, int24) external pure returns (bytes4) {
+        revert HookNotImplemented();
+    }
+
+    function beforeAddLiquidity(address, PoolKey calldata, ModifyLiquidityParams calldata, bytes calldata)
+        external
+        pure
+        returns (bytes4)
+    {
+        revert HookNotImplemented();
+    }
+
+    function afterAddLiquidity(
+        address,
+        PoolKey calldata,
+        ModifyLiquidityParams calldata,
+        BalanceDelta,
+        BalanceDelta,
+        bytes calldata
+    ) external pure returns (bytes4, BalanceDelta) {
+        revert HookNotImplemented();
+    }
+
+    function beforeRemoveLiquidity(address, PoolKey calldata, ModifyLiquidityParams calldata, bytes calldata)
+        external
+        pure
+        returns (bytes4)
+    {
+        revert HookNotImplemented();
+    }
+
+    function afterRemoveLiquidity(
+        address,
+        PoolKey calldata,
+        ModifyLiquidityParams calldata,
+        BalanceDelta,
+        BalanceDelta,
+        bytes calldata
+    ) external pure returns (bytes4, BalanceDelta) {
+        revert HookNotImplemented();
+    }
+
+    function beforeDonate(address, PoolKey calldata, uint256, uint256, bytes calldata) external pure returns (bytes4) {
+        revert HookNotImplemented();
+    }
+
+    function afterDonate(address, PoolKey calldata, uint256, uint256, bytes calldata) external pure returns (bytes4) {
+        revert HookNotImplemented();
     }
 
     // --------------------------------------------------------------- internal
 
-    function _resolveAgent(address sender) internal view returns (address) {
+    function _resolveAgent(address sender) internal view returns (address agent) {
         if (!trustedRouters[sender]) revert UntrustedRouter(sender);
-        return IMsgSender(sender).msgSender();
+        agent = IMsgSender(sender).msgSender();
+        if (agent == address(0)) revert UntrustedRouter(sender);
     }
 
     function _mandate(address agent) internal view returns (MandateRegistry.Mandate memory) {

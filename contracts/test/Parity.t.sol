@@ -2,6 +2,7 @@
 pragma solidity ^0.8.24;
 
 import {Test} from "forge-std/Test.sol";
+import {Vm} from "forge-std/Vm.sol";
 import {PoolManager} from "v4-core/src/PoolManager.sol";
 import {IPoolManager} from "v4-core/src/interfaces/IPoolManager.sol";
 import {PoolKey} from "v4-core/src/types/PoolKey.sol";
@@ -115,29 +116,47 @@ contract ParityTest is Test {
         uint256 total = 0;
 
         for (uint256 v = 0; v < vectors.length; v++) {
-            Vector memory vec = vectors[v];
-            agent = _freshAgent(v);
-            _configure(vec);
-            for (uint256 s = 0; s < vec.sequence.length; s++) {
-                Step memory step = vec.sequence[s];
-                vm.warp(block.timestamp + step.dtSeconds);
-                total++;
-                (bool ok, bytes4 reason) = _runStep(step);
-                if (_isSlippageStep(vec, step)) {
-                    // Documented divergence: accept allow or SlippageExceeded.
-                    assertTrue(ok || reason == CapGuardHook.SlippageExceeded.selector, "slippage step");
-                    continue;
-                }
-                assertEq(ok, step.allowed, "parity verdict mismatch");
-                if (!step.allowed) {
-                    assertEq(reason, _selectorFor(step.reason), "parity reason mismatch");
-                }
-                exact++;
-            }
+            (uint256 vExact, uint256 vTotal) = _runVector(vectors[v], v);
+            exact += vExact;
+            total += vTotal;
         }
         emit log_named_uint("parity steps exact", exact);
         emit log_named_uint("parity steps total", total);
         assertGt(exact, total * 9 / 10);
+    }
+
+    function _runVector(Vector memory vec, uint256 v) internal returns (uint256 exact, uint256 total) {
+        agent = _freshAgent(v);
+        _configure(vec);
+        for (uint256 s = 0; s < vec.sequence.length; s++) {
+            total++;
+            if (_checkStep(vec, vec.sequence[s], v, s)) exact++;
+        }
+    }
+
+    /// @return exactMatch false only for the documented slippage divergence.
+    function _checkStep(Vector memory vec, Step memory step, uint256 v, uint256 s)
+        internal
+        returns (bool exactMatch)
+    {
+        vm.warp(block.timestamp + step.dtSeconds);
+        (bool ok, bytes4 reason) = _runStep(step);
+        if (_isSlippageStep(vec, step)) {
+            // Documented divergence: accept allow or SlippageExceeded.
+            assertTrue(ok || reason == CapGuardHook.SlippageExceeded.selector, "slippage step");
+            return false;
+        }
+        if (ok != step.allowed) {
+            emit log_named_uint("diverging vector", v);
+            emit log_named_uint("diverging step", s);
+            emit log_named_bytes32("onchain reason", bytes32(reason));
+            emit log_named_string("expected reason", step.reason);
+        }
+        assertEq(ok, step.allowed, "parity verdict mismatch");
+        if (!step.allowed) {
+            assertEq(reason, _selectorFor(step.reason), "parity reason mismatch");
+        }
+        return true;
     }
 
     function _configure(Vector memory vec) internal {

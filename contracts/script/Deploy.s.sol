@@ -8,7 +8,7 @@ import {PoolKey} from "v4-core/src/types/PoolKey.sol";
 import {PoolId, PoolIdLibrary} from "v4-core/src/types/PoolId.sol";
 import {Currency} from "v4-core/src/types/Currency.sol";
 import {Hooks} from "v4-core/src/libraries/Hooks.sol";
-import {HookMiner} from "v4-periphery/src/utils/HookMiner.sol";
+import {HookMiner} from "v4-periphery/test/shared/HookMiner.sol";
 
 import {CapGuardHook} from "../src/CapGuardHook.sol";
 import {MandateRegistry} from "../src/MandateRegistry.sol";

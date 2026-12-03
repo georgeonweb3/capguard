@@ -143,7 +143,14 @@ contract MandateRegistry {
         if (msg.sender != owner && msg.sender != agent) revert NotAgentOrOwner();
         Caps memory cur = capsOf[agent][currency];
         bool isRaise = perTradeCap > cur.perTradeCap || dailyCap > cur.dailyCap;
-        if (isRaise) revert RaiseMustBeTimelocked();
+        if (isRaise) {
+            // Initial establishment from zero caps is immediate for the owner:
+            // the mandate cannot trade until caps exist, and the timelock
+            // exists to delay increases to a live mandate. The agent itself
+            // can never raise, including from zero.
+            bool initial = cur.perTradeCap == 0 && cur.dailyCap == 0;
+            if (!initial || msg.sender != owner) revert RaiseMustBeTimelocked();
+        }
         capsOf[agent][currency] = Caps({perTradeCap: perTradeCap, dailyCap: dailyCap});
         emit CapsSet(agent, currency, perTradeCap, dailyCap);
     }

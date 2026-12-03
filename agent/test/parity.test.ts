@@ -30,8 +30,14 @@ test("parity vectors replay identically in TS", () => {
       lastSwapAt: 0,
     };
     let now = NOW;
+    let epoch = Math.floor(now / 86400);
     for (const step of vec.sequence) {
       now += step.dtSeconds;
+      const nowEpoch = Math.floor(now / 86400);
+      if (nowEpoch !== epoch) {
+        epoch = nowEpoch;
+        state = { ...state, spentToday: new Map() };
+      }
       const proposal = {
         poolId: POOL,
         currencyIn: USDC,
