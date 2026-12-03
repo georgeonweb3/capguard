@@ -21,6 +21,17 @@ interface IMandateRegistry {
     function mandateHash(address agent, Currency currency) external view returns (bytes32);
 }
 
+interface IPermissionedRegistry {
+    function register(
+        string calldata label,
+        address owner,
+        address subregistry,
+        address resolver,
+        uint256 roleBitmap,
+        uint64 expiry
+    ) external returns (uint256 tokenId);
+}
+
 /// @notice Records-only completion for the ENS leg (idempotent): sets addr +
 /// text records and the EAC delegation, verifies UR resolution, writes
 /// deployments/ens.json. Use if ENSRegister broadcast partially landed.
@@ -100,6 +111,15 @@ contract ENSRecords is Script {
         );
 
         vm.startBroadcast(pk);
+        // Register the agent subname if ENSRegister did not get to it.
+        uint256 subBase = (1 << 20) | (1 << 24) | (1 << 28);
+        try IPermissionedRegistry(subregistry).register(
+            "agent", deployer, address(0), resolver, subBase | (subBase << 128), uint64(block.timestamp) + 364 days
+        ) {
+            console.log("agent subname registered (completion path)");
+        } catch {
+            console.log("agent subname register reverted (likely already registered)");
+        }
         IPermissionedResolver r = IPermissionedResolver(resolver);
         r.setAddr(parentNode, vault);
         r.setAddr(agentNode, vault);
