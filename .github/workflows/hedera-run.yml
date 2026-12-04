@@ -1,0 +1,51 @@
+name: Hedera leg runner (CapGuard)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hedera:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Build Hedera contracts (chain 296 artifacts)
+        working-directory: hedera
+        run: forge build
+
+      - name: Install agent dependencies
+        working-directory: agent
+        run: npm install --no-audit --no-fund
+
+      - name: Run Hedera leg (account, HCS topics, guard deploy, allow + refuse)
+        working-directory: agent
+        env:
+          BURNER_PRIVATE_KEY: ${{ secrets.BURNER_PRIVATE_KEY }}
+        run: node src/hedera-runner.ts
+
+      - name: Show results
+        if: always()
+        run: |
+          echo "=== agent/results/hedera-results.json ==="
+          cat agent/results/hedera-results.json 2>/dev/null || echo "no results file yet"
+          echo "=== run state ==="
+          cat agent/results/hedera-run-state.json 2>/dev/null || echo "no state file yet"
+
+      - name: Commit results back
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add agent/results 2>/dev/null || true
+          git commit -m "Hedera leg run: results + run state (Actions run ${{ github.run_id }})" || echo "nothing to commit"
+          git push || echo "push failed (results still in run artifacts above)"
